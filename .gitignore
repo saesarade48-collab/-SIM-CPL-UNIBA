@@ -1,0 +1,16 @@
+private/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.env
+.env.*
+__pycache__/
+*.pyc
+*backup*.json
+*cadangan*.json
+.DS_Store
+AKSES-AWAL.txt
+*.sqlite
+*.sqlite-*
+*.bak
