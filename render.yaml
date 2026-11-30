@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sim-cpl-uniba-pilot
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    disk:
+      name: simcpl-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SIMCPL_CLOUD
+        value: "1"
+      - key: SIMCPL_DB
+        value: /var/data/simcpl.sqlite3
+      - key: SIMCPL_ADMIN_USERNAME
+        value: admin.uniba
+      - key: SIMCPL_ADMIN_PASSWORD
+        sync: false
